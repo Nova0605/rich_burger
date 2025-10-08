@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RICH Бургер</title>
+    <!-- Подключаем стили Lightbox -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" />
+    <!-- Наши собственные стили -->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .description {
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery a {
+            display: block;
+            flex: 0 0 calc(33.333% - 15px); /* Три колонки */
+            max-width: 300px;
+            text-decoration: none;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover; /* Это свойство обрезает фото, чтобы оно идеально вписалось в квадрат */
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border: 3px solid rgba(255,255,255,0.5);
+        }
+
+        /* Эффект при наведении (если смотреть с компьютера) */
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            border-color: white;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            .gallery a {
+                flex: 0 0 calc(50% - 15px); /* Две колонки на телефонах */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery a {
+                flex: 0 0 100%; /* Одна колонка на маленьких экранах */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Rich Бургер</h1>
+    <p class="description">Меню</p>
+
+    <div class="gallery">
+        <!-- ГАЛЕРЕЯ -->
+        <!-- ЗАМЕНИТЕ "images/" и "thumbs/" на ваши реальные названия файлов! -->
+        <!-- data-lightbox="mygallery" объединяет все фото в одну галерею для листания -->
+        <!-- data-title="Ваш текст" - это подпись к фото -->
+
+        <a href="images/burgeri.jpg" data-lightbox="mygallery" data-title="роллы">
+            <img src="thumbs/burgeri.jpg" alt="роллы">
+        </a>
+
+        <a href="images/frenchdog.jpg" data-lightbox="mygallery" data-title="френчдоги">
+            <img src="thumbs/frenchdog.jpg" alt="френчдоги">
+        </a>
+
+        <a href="images/deserti.jpg" data-lightbox="mygallery" data-title="десерты">
+            <img src="thumbs/deserti.jpg" alt="десерты">
+        </a>
+
+        <a href="images/limonadi.jpg" data-lightbox="mygallery" data-title="лимонады">
+            <img src="thumbs/limonadi.jpg" alt="лимонады">
+        </a>
+
+        <a href="images/zapechen_rolli.jpg" data-lightbox="mygallery" data-title="запеченные роллы">
+            <img src="thumbs/zapechen_rolli.jpg" alt="запеченные роллы">
+        </a>
+
+        <a href="images/holodni_rolli.jpg" data-lightbox="mygallery" data-title="холодные роллы">
+            <img src="thumbs/holodni_rolli.jpg" alt="холодные роллы">
+        </a>
+
+        <!-- ДОБАВЛЯЙТЕ СЮДА СЛЕДУЮЩИЕ ФОТО В ТАКОМ ЖЕ ФОРМАТЕ -->
+        <!--
+        <a href="images/photo4-large.jpg" data-lightbox="mygallery" data-title="Описание четвертого фото">
+            <img src="thumbs/photo4-thumb.jpg" alt="Альтернативный текст">
+        </a>
+        -->
+
+    </div>
+
+    <!-- Подключаем библиотеку jQuery (нужна для Lightbox) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <!-- Подключаем скрипт Lightbox -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+
+    <!-- Настраиваем Lightbox -->
+    <script>
+        lightbox.option({
+            'resizeDuration': 200, // Скорость анимации
+            'wrapAround': true,     // Бесконечное листание (последнее -> первое)
+            'imageFadeDuration': 300,
+            'positionFromTop': 50
+        })
+    </script>
+</body>
+</html>
